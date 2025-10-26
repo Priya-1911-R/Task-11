@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Feedback</title>
+</head>
+<body>
+    <h2>Book Feedback Form</h2>
+
+        <form id="feedbackForm" method="post" action="http://localhost:8080/feedback/add">
+
+        <label for="name">Your Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="bookName">Book Name:</label><br>
+        <input type="text" id="bookName" name="bookName" required><br><br>
+
+        <label for="feedback">Your Feedback:</label><br>
+        <textarea id="feedback" name="feedback" rows="5" required></textarea><br><br>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    <p id="response"></p>
+
+    <script>
+        const form = document.getElementById('feedbackForm');
+        const responseDiv = document.getElementById('response');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // prevent default form submission
+
+            const formData = new FormData(form);
+
+           fetch('http://localhost:8080/feedback/add', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+        name: form.name.value,
+        bookName: form.bookName.value,
+        feedback: form.feedback.value
+    })
+})
+
+            .then(res => res.text())
+            .then(text => {
+                responseDiv.textContent = text; // display "feedback saved"
+                form.reset();
+            })
+            .catch(err => {
+                responseDiv.textContent = 'Error submitting feedback';
+                console.error(err);
+            });
+        });
+    </script>
+</body>
+</html>
